@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Ti - Te Amo 🌻</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at center, #1a0033, #0b0014);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: white;
+      font-family: 'Brush Script MT', cursive;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      color: #ffeb3b;
+      text-shadow: 0 0 15px #ffff66, 0 0 30px #ffd700;
+    }
+
+    .bouquet {
+      display: flex;
+      gap: 30px;
+    }
+
+    .flower {
+      position: relative;
+      width: 100px;
+      height: 100px;
+    }
+
+    .petal {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle at 30% 30%, #ffeb3b, #fbc02d);
+      border-radius: 50%;
+      top: 25px;
+      left: 25px;
+      transform-origin: center;
+    }
+
+    @keyframes petalVibe {
+      0%, 100% { transform: rotate(var(--angle)) translate(40px) scale(1); }
+      50% { transform: rotate(var(--angle)) translate(40px) scale(1.05); }
+    }
+
+    .center {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      width: 42px;
+      height: 42px;
+      background: radial-gradient(circle at 30% 30%, #ffcc00, #ff9900);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(255, 193, 7, 0.9);
+      z-index: 2;
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 12px rgba(255, 193, 7, 0.9);
+      }
+      50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px rgba(255, 255, 150, 1);
+      }
+    }
+
+    .stem {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 120px;
+      background: linear-gradient(to bottom, #2e7d32, #1b5e20);
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .leaf {
+      position: absolute;
+      width: 40px;
+      height: 20px;
+      background: linear-gradient(to right, #388e3c, #2e7d32);
+      border-radius: 50%;
+    }
+
+    .leaf.left {
+      left: -38px;
+      top: 40px;
+      transform: rotate(-30deg);
+    }
+
+    .leaf.right {
+      right: -38px;
+      top: 70px;
+      transform: rotate(30deg);
+    }
+
+    @keyframes sway {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(3deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-3deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes leafWave {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(10deg) scale(1.1); }
+    }
+
+    .sparkle {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Para Ti - Te Amo 🌻</h1>
+  <div class="bouquet" id="bouquet"></div>
+
+  <script>
+    const bouquet = document.getElementById('bouquet');
+
+    function createFlower(i) {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+
+      const duration = 3 + Math.random() * 3;
+      const delay = Math.random() * 2;
+      flower.style.animation = `sway ${duration}s ease-in-out ${delay}s infinite`;
+
+      for (let j = 0; j < 6; j++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        const angle = j * 60;
+        petal.style.setProperty('--angle', `${angle}deg`);
+        petal.style.animation = `petalVibe ${2 + Math.random() * 2}s ease-in-out ${Math.random()}s infinite`;
+        flower.appendChild(petal);
+      }
+
+      const center = document.createElement('div');
+      center.className = 'center';
+      flower.appendChild(center);
+
+      const stem = document.createElement('div');
+      stem.className = 'stem';
+
+      const leafLeft = document.createElement('div');
+      leafLeft.className = 'leaf left';
+      leafLeft.style.animation = `leafWave ${3 + Math.random() * 3}s ease-in-out ${Math.random()}s infinite`;
+      stem.appendChild(leafLeft);
+
+      const leafRight = document.createElement('div');
+      leafRight.className = 'leaf right';
+      leafRight.style.animation = `leafWave ${3 + Math.random() * 3}s ease-in-out ${Math.random()}s infinite`;
+      stem.appendChild(leafRight);
+
+      flower.appendChild(stem);
+
+      return flower;
+    }
+
+    for (let i = 0; i < 5; i++) {
+      bouquet.appendChild(createFlower(i));
+    }
+
+    for (let i = 0; i < 50; i++) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.width = sparkle.style.height = Math.random() * 3 + 'px';
+      sparkle.style.top = Math.random() * 100 + 'vh';
+      sparkle.style.left = Math.random() * 100 + 'vw';
+      sparkle.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(sparkle);
+    }
+  </script>
+</body>
+</html>
